@@ -30,6 +30,11 @@ dark mode, offline PWA with self-hosted fonts.
   Screenshots: [docs/verification/](docs/verification/). Recipes, temps and
   meal step timings are untouched.
 
+**2026-12-25 — stale share hash** (branch `claude/auto-stale-share-hash`, draft PR):
+pressing Share left `#protein=…` in the address bar, and it overrode the saved
+protein on the next reload (chicken thigh came back as salmon, 125–130°F). The
+hash is now dropped as soon as the view moves on from it.
+
 ## In progress
 
 Nothing. The recovery branch is complete and awaiting review; not merged, not
@@ -37,7 +42,9 @@ deployed.
 
 ## Known bugs / failing tests
 
-None known. No failing tests.
+No failing tests. One known bug, reproduced 2026-12-25 and not yet fixed: the app
+renders a blank page when `localStorage` is blocked or full, because
+`defaultStore()`, `loadOwned` and `saveOwned` in `src/lib/storage.js` can throw.
 
 **Unverified (needs a physical iPhone — cannot be checked by an agent):**
 iOS Add-to-Home-Screen install, Web Notifications, Screen Wake Lock, and the
