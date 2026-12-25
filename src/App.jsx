@@ -154,6 +154,8 @@ export default function App() {
       : -1,
   )
   const lastTickRef = useRef(recovered.at)
+  const viewHash = encodeState({ mode, protein: proteinId, doneness: donenessId, diet, lane })
+  const hashViewRef = useRef(viewHash) // the view the address-bar hash describes
   useEffect(() => {
     timersRef.current = timers
   }, [timers])
@@ -212,6 +214,17 @@ export default function App() {
   useEffect(() => {
     saveSession({ timers, runningMeal }, Date.now())
   }, [timers, runningMeal])
+
+  // Drop a shared hash once the view moves on from it. Left behind, it would win
+  // over the saved protein on the next reload and show the wrong target temp.
+  useEffect(() => {
+    if (viewHash === hashViewRef.current || !window.location.hash) return
+    try {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    } catch {
+      /* ignore */
+    }
+  }, [viewHash])
 
   // Single heartbeat: settle finished timers + advance the meal runner.
   useEffect(() => {
@@ -376,9 +389,9 @@ export default function App() {
     }
   }
   function shareView() {
-    const hash = encodeState({ mode, protein: proteinId, doneness: donenessId, diet, lane })
+    hashViewRef.current = viewHash
     try {
-      window.location.hash = hash
+      window.location.hash = viewHash
       navigator.clipboard?.writeText(window.location.href)
     } catch {
       /* ignore */

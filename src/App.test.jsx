@@ -219,6 +219,44 @@ describe('Glaze Lab app', () => {
     expect(document.querySelector('.mode.active').textContent).toContain('Meals')
   })
 
+  // Share leaves its hash in the address bar, so a later reload (or a killed PWA
+  // tab) reads it again. Once the cook moves on it must not undo their choices.
+  const reload = () => {
+    cleanup()
+    render(<App />)
+  }
+
+  it('does not revert to the shared protein on reload once the cook picks another', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Share' })) // protein=salmon
+    fireEvent.click(screen.getByRole('button', { name: 'Chicken thigh' }))
+    expect(cardOf(/Miso.+Maple Glaze/).textContent).toContain('165°F')
+    reload()
+    expect(cardOf(/Miso.+Maple Glaze/).textContent).toContain('165°F') // not salmon's 125–130°F
+    expect(cardOf(/Miso.+Maple Glaze/).textContent).toContain('24:00')
+  })
+
+  it('still resumes a running meal in Meals mode after an earlier Share', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Share' })) // mode=air-fryer
+    fireEvent.click(screen.getByRole('tab', { name: /Meals/i }))
+    const card = cardOf('Salmon, Rice & Steamed Broccoli')
+    fireEvent.click(
+      [...card.querySelectorAll('button')].find((b) => b.textContent === 'Start plan'),
+    )
+    reload()
+    expect(document.querySelector('.mode.active').textContent).toContain('Meals')
+  })
+
+  it('keeps a shared view across a reload while nothing has changed', () => {
+    window.location.hash = '#protein=steak&doneness=well'
+    render(<App />)
+    reload()
+    expect(window.location.hash).toBe('#protein=steak&doneness=well')
+    expect(screen.getByRole('button', { name: 'Steak' }).getAttribute('aria-pressed')).toBe('true')
+    expect(document.querySelector('.done-chip.active').textContent).toMatch(/well/i)
+  })
+
   // ---- cook-session recovery (reload / remount) ----
 
   const saveSessionFixture = (session) =>
