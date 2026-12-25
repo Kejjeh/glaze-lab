@@ -2,7 +2,7 @@
 
 **Read this first, then [HANDOFF.md](HANDOFF.md) for current state. Detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DECISIONS.md](docs/DECISIONS.md).**
 
-Glaze Lab is a client-side React 18 + Vite 5 PWA for hands-off countertop cooking:
+Glaze Lab is a client-side React 18 + Vite 8 PWA for hands-off countertop cooking:
 10 air-fryer glaze builds, 27 rice-cooker bowls, 8 sides, 6 coordinated meal plans,
 each cookable with a swappable protein. Cook data is grounded in the owner's real
 appliances (COSORI CRC-R501-KUS rice cooker, Innsky 5.8-qt air fryer) + USDA temps.
