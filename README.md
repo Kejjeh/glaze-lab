@@ -72,7 +72,7 @@ A **build** is a protein-agnostic recipe (a glaze, a rice base). `applyProtein(b
 renders it with the picked protein as the leading ingredient — so pantry gating, diet tags, and
 the cook timer all follow the protein for free.
 
-**135 tests** (103 pure-logic/data + 32 DOM integration) cover the core promises.
+**107 tests** (86 pure-logic/data + 21 DOM integration) cover the core promises.
 
 > **Working on this with an AI agent?** [CLAUDE.md](CLAUDE.md) is the agent-facing
 > source of truth (commands, gotchas, routing); [HANDOFF.md](HANDOFF.md) has current state.
@@ -81,7 +81,7 @@ the cook timer all follow the protein for free.
 
 ```bash
 npm install
-npm test            # vitest — all 135 tests
+npm test            # vitest — all 107 tests
 npm run lint        # eslint (flat config)
 npm run verify      # lint + test + build in one shot
 npm run format      # prettier --write
