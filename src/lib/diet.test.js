@@ -40,6 +40,12 @@ describe('dietTags (derived from ingredients)', () => {
     const mushroomFarro = RICE.find((d) => d.id === 'r-farro-mushroom')
     expect(matchesDiet(mushroomFarro, 'gluten-free')).toBe(false)
   })
+
+  it('never tags an oat dish gluten-free (only certified oats are)', () => {
+    expect(dietTags(dish('oats', 'maple'))).toEqual(['pescatarian', 'vegetarian', 'vegan'])
+    const mapleOats = RICE.find((d) => d.id === 'r-maple-oats')
+    expect(matchesDiet(mapleOats, 'gluten-free')).toBe(false)
+  })
 })
 
 describe('matchesDiet', () => {
