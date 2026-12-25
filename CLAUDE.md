@@ -7,14 +7,14 @@ Glaze Lab is a client-side React 18 + Vite 5 PWA for hands-off countertop cookin
 each cookable with a swappable protein. Cook data is grounded in the owner's real
 appliances (COSORI CRC-R501-KUS rice cooker, Innsky 5.8-qt air fryer) + USDA temps.
 No backend, no server state — a static SPA deployed to GitHub Pages.
-**State: feature-complete and stable.** 133/133 tests pass, CI green, live at
+**State: feature-complete and stable.** 134/134 tests pass, CI green, live at
 https://kejjeh.github.io/glaze-lab/ (GitHub repo `Kejjeh/glaze-lab`).
 
 ## Commands (all verified working)
 
 ```bash
 npm install        # once (Node 22 in CI; lockfile committed)
-npm test           # vitest — 133 tests, ~10s. THE smoke test.
+npm test           # vitest — 134 tests, ~10s. THE smoke test.
 npm run lint       # eslint (flat config), zero warnings expected
 npm run build      # vite build → dist/ (also validates PWA config)
 npm run verify     # lint + test + build in one shot — run before finishing any task
@@ -92,7 +92,7 @@ Load these with the Skill tool when the situation comes up; the user does not ne
 npm run verify
 ```
 
-All three must pass (lint clean, 133+ tests green, build succeeds). If you added
+All three must pass (lint clean, 134+ tests green, build succeeds). If you added
 logic, you added tests. Don't push to `main` unless the user asked for a deploy.
 
 ## Model routing
