@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { RICE } from '../data/recipes.js'
 import { dietTags, matchesDiet } from './diet.js'
 
 const dish = (...items) => ({ ingredients: items.map((item) => ({ item })) })
@@ -32,6 +33,12 @@ describe('dietTags (derived from ingredients)', () => {
   it('tags beef and pork dishes as meat only', () => {
     expect(dietTags(dish('steak', 'garlic'))).toEqual(['gluten-free'])
     expect(dietTags(dish('porkchop', 'soy'))).toEqual([]) // soy → not gluten-free
+  })
+
+  it('never tags a farro dish gluten-free (farro is a wheat)', () => {
+    expect(dietTags(dish('farro', 'garlic'))).toEqual(['pescatarian', 'vegetarian', 'vegan'])
+    const mushroomFarro = RICE.find((d) => d.id === 'r-farro-mushroom')
+    expect(matchesDiet(mushroomFarro, 'gluten-free')).toBe(false)
   })
 })
 

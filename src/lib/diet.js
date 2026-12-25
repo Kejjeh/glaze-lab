@@ -18,8 +18,8 @@ const FISH = new Set(['salmon', 'shrimp'])
 const DAIRY = new Set(['butter'])
 const EGG = new Set(['egg'])
 const HONEY = new Set(['honey'])
-// Soy sauce, miso, gochujang and mirin commonly contain wheat.
-const GLUTEN = new Set(['soy', 'miso', 'gochujang', 'mirin'])
+// Farro is a wheat. Soy sauce, miso, gochujang and mirin commonly contain wheat.
+const GLUTEN = new Set(['farro', 'soy', 'miso', 'gochujang', 'mirin'])
 
 export function dietTags(dish) {
   const items = new Set(dish.ingredients.map((i) => i.item))
